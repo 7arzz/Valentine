@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valentine Message</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffdde1);
+        min-height: 100vh;
+      }
+
+      h1 {
+        text-align: center;
+        padding: 30px;
+        color: white;
+        font-size: 40px;
+        text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+        padding: 30px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        cursor: pointer;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card:hover {
+        transform: translateY(-10px) scale(1.03);
+      }
+
+      .card::before {
+        content: "❤";
+        position: absolute;
+        top: -10px;
+        right: 15px;
+        font-size: 70px;
+        color: rgba(255, 0, 80, 0.08);
+      }
+
+      .card h3 {
+        margin: 0;
+        color: #ff2e63;
+      }
+
+      .card p {
+        color: #444;
+      }
+
+      /* POPUP */
+      .popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+      }
+
+      .popup-content {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        width: 300px;
+        animation: zoom 0.3s;
+      }
+
+      .popup-content h2 {
+        color: #ff2e63;
+      }
+
+      .popup-content button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        background: #ff2e63;
+        color: white;
+        cursor: pointer;
+      }
+
+      @keyframes zoom {
+        from {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>💌 Valentine For You</h1>
+
+    <div class="container">
+      <div
+        class="card"
+        onclick="showMsg('Kamu itu spesial. Jangan lupa senyum hari ini ya.')"
+      >
+        <h3>Message 1</h3>
+        <p>Klik untuk buka 💖</p>
+      </div>
+
+      <div
+        class="card"
+        onclick="showMsg('Semoga hari kamu seindah senyumanmu.')"
+      >
+        <h3>Message 2</h3>
+        <p>Klik untuk buka 💖</p>
+      </div>
+
+      <div
+        class="card"
+        onclick="showMsg('Terima kasih sudah bertahan sampai hari ini.')"
+      >
+        <h3>Message 3</h3>
+        <p>Klik untuk buka 💖</p>
+      </div>
+
+      <div
+        class="card"
+        onclick="showMsg('Ada seseorang yang diam-diam peduli sama kamu.')"
+      >
+        <h3>Message 4</h3>
+        <p>Klik untuk buka 💖</p>
+      </div>
+
+      <div
+        class="card"
+        onclick="showMsg('Semoga semua impianmu pelan-pelan jadi nyata.')"
+      >
+        <h3>Message 5</h3>
+        <p>Klik untuk buka 💖</p>
+      </div>
+
+      <div class="card" onclick="showMsg('Happy Valentine 🌹')">
+        <h3>Message 6</h3>
+        <p>Klik untuk buka 💖</p>
+      </div>
+
+      <div
+        class="card"
+        onclick="showMsg('Semoga semua impianmu pelan-pelan jadi nyata.')"
+      >
+        <h3>Message 7</h3>
+        <p>Klik untuk buka 💖</p>
+      </div>
+
+      <div class="card" onclick="showMsg('Aku di sini untuk kamu.')">
+        <h3>Message 8</h3>
+        <p>Klik untuk buka 💖</p>
+      </div>
+    </div>
+
+    <!-- POPUP -->
+    <div class="popup" id="popup">
+      <div class="popup-content">
+        <h2>💌 Message</h2>
+        <p id="popupText"></p>
+        <button onclick="closePopup()">Close</button>
+      </div>
+    </div>
+
+    <!-- NEXT BUTTON -->
+    <div
+      style="text-align: center; margin: 40px; margin-top: 100px; z-index: 1"
+    >
+      <a href="love.html">
+        <button
+          style="
+            padding: 15px 35px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            background: #ff2e63;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+          "
+          onmouseover="this.style.transform = 'scale(1.1)'"
+          onmouseout="this.style.transform = 'scale(1)'"
+        >
+          Next ➜
+        </button>
+      </a>
+    </div>
+
+    <script>
+      function showMsg(text) {
+        document.getElementById("popupText").innerText = text;
+        document.getElementById("popup").style.display = "flex";
+      }
+
+      function closePopup() {
+        document.getElementById("popup").style.display = "none";
+      }
+    </script>
+  </body>
+</html>

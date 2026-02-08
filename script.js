@@ -11,7 +11,7 @@ startBtn.addEventListener("click", () => {
 });
 
 mauBtn.addEventListener("click", () => {
-  window.location.href = "love-forever.html";
+  window.location.href = "message.html";
 });
 
 gaBtn.addEventListener("mouseover", () => {
@@ -37,7 +37,7 @@ mauBtn.addEventListener("click", () => {
   confetti({
     particleCount: 150,
     spread: 100,
-    origin: { y: 0.6 }
+    origin: { y: 0.6 },
   });
 
   // Delay 1 detik baru pindah page
